@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Una invitación especial 💌</title>
+<meta name="description" content="Una invitación para el 01 de junio">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 29'%3E%3Cpath fill='%23f2789c' d='M23.6 1.4c-3 0-5.7 1.6-7.6 4.1C14.1 3 11.4 1.4 8.4 1.4 3.8 1.4 0 5.1 0 9.8c0 6.7 7.4 12.1 16 18.6 8.6-6.5 16-11.9 16-18.6 0-4.7-3.8-8.4-8.4-8.4z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Parisienne&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+  /* ===================== Tokens ===================== */
+  :root{
+    --bg-deep:#241a35;
+    --bg-mid:#3a2750;
+    --bg-glow:#6b3f6e;
+    --rose:#f2789c;
+    --rose-soft:#ffc1d6;
+    --gold:#e3b04b;
+    --gold-light:#ffe4a8;
+    --gold-dark:#a87a23;
+    --ivory:#fff7ec;
+    --ivory-dim:rgba(255,247,236,.72);
+    --ink:#2c2034;
+    --card:#3a2a4d;
+    --card-2:#2c1f3d;
+    --glass:rgba(255,247,236,0.055);
+    --glass-strong:rgba(255,247,236,0.09);
+    --line:rgba(255,247,236,0.16);
+    --font-display:'Playfair Display', serif;
+    --font-script:'Parisienne', cursive;
+    --font-body:'Outfit', sans-serif;
+    --radius-lg:28px;
+    --radius-md:18px;
+    --radius-sm:12px;
+    --shadow-soft: 0 24px 60px -28px rgba(0,0,0,.6);
+    --ease: cubic-bezier(.22,1,.36,1);
+  }
+
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:var(--font-body);
+    color:var(--ivory);
+    background:
+      radial-gradient(ellipse 120% 55% at 50% -8%, var(--bg-glow), transparent 62%),
+      linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 50%, var(--bg-deep) 100%);
+    overflow-x:hidden;
+    position:relative;
+    line-height:1.5;
+  }
+  body::before{
+    content:'';
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    opacity:.05; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  img,svg{ display:block; max-width:100%; }
+  button{ font-family:inherit; }
+  textarea,input{ font-family:inherit; }
+
+  :focus-visible{
+    outline: 2px solid var(--gold-light);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* ===================== Layout shells ===================== */
+  main{
+    position:relative; z-index:2;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: clamp(20px, 6vw, 48px) clamp(18px, 5vw, 28px) 70px;
+  }
+  section{ position:relative; padding: clamp(34px,7vw,64px) 0; }
+
+  .eyebrow{
+    display:flex; align-items:center; gap:10px;
+    text-transform:uppercase;
+    letter-spacing:.18em;
+    font-size:.72rem;
+    font-weight:600;
+    color: var(--gold-light);
+    margin: 0 0 10px;
+  }
+  .eyebrow::before{
+    content:''; width:18px; height:1px; background: var(--gold-light); opacity:.7;
+  }
+  h2{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-weight:600;
+    font-size: clamp(1.5rem, 4.6vw, 2.15rem);
+    margin: 0 0 10px;
+    color: var(--ivory);
+  }
+  .section-sub{
+    color: var(--ivory-dim);
+    font-size: .98rem;
+    margin: 0 0 26px;
+    max-width: 46ch;
+  }
+
+  /* ===================== Ambient field ===================== */
+  .ambient-field{
+    position:fixed; inset:0; z-index:1;
+    overflow:hidden; pointer-events:none;
+  }
+  .particle{
+    position:absolute; bottom:-12%;
+    width:var(--size); height:var(--size);
+    opacity:0;
+    animation: floatUp var(--dur) linear infinite;
+    animation-delay: var(--delay);
+    color: var(--rose-soft);
+  }
+  .particle--light{
+    border-radius:50%;
+    background: radial-gradient(circle, rgba(255,222,160,.95), rgba(255,222,160,0) 70%);
+    filter: blur(2px);
+  }
+  .particle--heart{ filter: blur(.2px); }
+  @keyframes floatUp{
+    0%   { transform: translate(0,0) rotate(0deg); opacity:0; }
+    12%  { opacity: var(--op,.4); }
+    50%  { transform: translate(var(--drift,18px), -55vh) rotate(8deg); }
+    88%  { opacity: var(--op,.4); }
+    100% { transform: translate(calc(var(--drift,18px) * 1.6), -112vh) rotate(-6deg); opacity:0; }
+  }
+
+  /* ===================== Divider ===================== */
+  .divider{
+    display:flex; align-items:center; justify-content:center; gap:14px;
+    padding: 6px 0;
+  }
+  .divider-line{ flex:1; max-width:120px; height:1px; background:linear-gradient(90deg, transparent, var(--line)); }
+  .divider-line.right{ background:linear-gradient(90deg, var(--line), transparent); }
+  .divider-seal{
+    width:30px; height:30px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background: radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold) 65%, var(--gold-dark) 100%);
+    box-shadow: 0 4px 14px -4px rgba(0,0,0,.45);
+    flex-shrink:0;
+  }
+  .divider-seal svg{ width:13px; height:12px; color:var(--card-2); }
+
+  /* ===================== Hero / Envelope ===================== */
+  .hero{ padding-top: clamp(28px,8vw,56px); text-align:center; }
+
+  .envelope-intro{
+    width:min(78vw, 360px);
+    aspect-ratio: 4/3;
+    margin: 0 auto;
+    position:relative;
+    perspective: 1100px;
+    transition: opacity .7s var(--ease), transform .7s var(--ease), max-height .7s var(--ease), margin-bottom .7s var(--ease);
+  }
+  .envelope-intro.hide{
+    opacity:0; transform:scale(.86) translateY(-12px);
+    max-height:0; overflow:hidden; margin-bottom:0;
+    pointer-events:none;
+  }
+  .env-base{
+    position:absolute; inset:0; border-radius:18px;
+    background: linear-gradient(160deg, var(--card) 0%, var(--card-2) 100%);
+    box-shadow: var(--shadow-soft);
+    overflow:hidden;
+  }
+  .env-base::after{
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(200deg, rgba(255,255,255,.08), transparent 55%);
+  }
+  .env-flap{
+    position:absolute; top:0; left:0; width:100%; height:62%;
+    transform-origin: top center;
+    background: linear-gradient(195deg, var(--card-2), var(--card));
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transition: transform 1.05s cubic-bezier(.6,-0.2,.74,.1);
+    transform: rotateX(0deg);
+    backface-visibility:hidden;
+    box-shadow: 0 6px 16px rgba(0,0,0,.3);
+    z-index:2;
+  }
+  .envelope-intro.open .env-flap{ transform: rotateX(-178deg); }
+  .env-seal{
+    position:absolute; top:30%; left:50%;
+    width:48px; height:48px; transform:translate(-50%,-50%);
+    border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold) 60%, var(--gold-dark) 100%);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 8px 18px -4px rgba(0,0,0,.45);
+    transition: opacity .45s ease, transform .45s ease;
+    z-index:3;
+  }
+  .env-seal svg{ width:19px; height:18px; color:var(--card-2); }
+  .envelope-intro.open .env-seal{ opacity:0; transform:translate(-50%,-50%) scale(.35) rotate(20deg); }
+
+  .hero-letter{
+    margin-top: 22px;
+    opacity:0; transform: translateY(14px);
+    transition: opacity .85s var(--ease), transform .85s var(--ease);
+  }
+  .hero-letter.show{ opacity:1; transform:translateY(0); }
+  .hero-script{
+    font-family: var(--font-script);
+    font-size: clamp(1.6rem, 5vw, 2.1rem);
+    color: var(--rose-soft);
+    margin: 0 0 6px;
+  }
+  .hero-letter h1{
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 700;
+    font-size: clamp(1.7rem, 6vw, 2.55rem);
+    line-height:1.22;
+    margin: 0 0 14px;
+  }
+  .hero-letter p{
+    color: var(--ivory-dim);
+    font-size: clamp(.98rem, 2.4vw, 1.08rem);
+    margin: 0 auto 8px;
+    max-width: 46ch;
+  }
+  .hero-question{
+    font-weight:600; color:var(--ivory); margin-top:18px !important;
+  }
+
+  /* ===================== Buttons ===================== */
+  .btn{
+    appearance:none; border:none; cursor:pointer;
+    border-radius: 999px;
+    font-weight:600; font-size:1rem;
+    padding: 16px 30px;
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    min-height:52px;
+    transition: transform .25s var(--ease), box-shadow .25s var(--ease), opacity .25s ease, background .25s ease;
+  }
+  .btn:active{ transform: scale(.97); }
+  .btn-primary{
+    background: linear-gradient(120deg, var(--gold-light), var(--rose-soft));
+    color: var(--ink);
+    box-shadow: 0 16px 34px -14px rgba(242,120,156,.55);
+  }
+  .btn-primary:hover{ box-shadow: 0 20px 40px -14px rgba(242,120,156,.7); transform: translateY(-2px); }
+  .btn-ghost{
+    background: var(--glass);
+    color: var(--ivory);
+    border: 1px solid var(--line);
+  }
+  .btn-ghost:hover{ background: var(--glass-strong); }
+  .btn-block{ width:100%; }
+  .btn-cta{
+    width:100%;
+    font-size: clamp(1.02rem, 2.6vw, 1.18rem);
+    padding: 20px 28px;
+  }
+  .scroll-hint{
+    display:inline-block; margin-top:10px; animation: bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(5px);} }
+
+  /* ===================== Cards / Glass panel ===================== */
+  .glass-card{
+    background: linear-gradient(165deg, var(--glass-strong), var(--glass));
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: clamp(20px,4vw,30px);
+    backdrop-filter: blur(14px);
+    box-shadow: var(--shadow-soft);
+  }
+
+  /* ===================== Plan cards ===================== */
+  .plan-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .plan-card{
+    grid-column: span 1;
+    text-align:left;
+    background: var(--glass);
+    border:1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 18px 16px;
+    cursor:pointer;
+    color: var(--ivory);
+    transition: border-color .25s ease, background .25s ease, transform .25s var(--ease);
+  }
+  .plan-card:hover{ transform: translateY(-3px); background: var(--glass-strong); }
+  .plan-card.active{
+    border-color: var(--gold-light);
+    background: linear-gradient(160deg, rgba(227,176,75,.18), rgba(242,120,156,.12));
+    box-shadow: 0 14px 30px -16px rgba(227,176,75,.45);
+  }
+  .plan-card .pc-emoji{ font-size:1.5rem; display:block; margin-bottom:8px; }
+  .plan-card .pc-title{ font-weight:600; font-size:1rem; display:block; }
+  .plan-card .pc-desc{ font-size:.85rem; color:var(--ivory-dim); display:block; margin-top:3px; }
+  .plan-card.plan-manual{ grid-column: 1 / -1; }
+
+  .plan-panel{
+    margin-top: 20px;
+    max-height:0; opacity:0; overflow:hidden;
+    transition: max-height .5s var(--ease), opacity .4s ease, margin-top .5s var(--ease);
+  }
+  .plan-panel.open{ max-height: 420px; opacity:1; }
+
+  .search-wrap{ position:relative; }
+  .field-label{ font-size:.86rem; color:var(--ivory-dim); margin: 0 0 8px; display:block; }
+  .search-input, .manual-input, .comment-input, .color-custom-input{
+    width:100%;
+    background: rgba(255,247,236,.07);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    color: var(--ivory);
+    font-size: 1rem;
+  }
+  .search-input::placeholder, .manual-input::placeholder, .comment-input::placeholder, .color-custom-input::placeholder{
+    color: rgba(255,247,236,.45);
+  }
+  .manual-input{ min-height:96px; resize:vertical; }
+  .comment-input{ min-height:90px; resize:vertical; }
+
+  .autocomplete-dropdown{
+    position:absolute; left:0; right:0; top: calc(100% + 8px);
+    background: var(--card-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-soft);
+    padding: 6px;
+    z-index: 6;
+    display:none;
+    max-height: 240px;
+    overflow-y:auto;
+  }
+  .autocomplete-dropdown.show{ display:block; }
+  .autocomplete-dropdown button{
+    display:block; width:100%; text-align:left;
+    background:transparent; border:none; color:var(--ivory);
+    padding:10px 12px; border-radius:10px; cursor:pointer; font-size:.94rem;
+  }
+  .autocomplete-dropdown button:hover, .autocomplete-dropdown button:focus-visible{
+    background: rgba(255,247,236,.1);
+  }
+
+  /* ===================== Joke / terminal ===================== */
+  .terminal-card{
+    background: linear-gradient(165deg, #1d1428, #150f1d);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    overflow:hidden;
+  }
+  .terminal-bar{
+    display:flex; align-items:center; gap:8px;
+    padding: 12px 16px;
+    background: rgba(255,247,236,.04);
+    border-bottom: 1px solid var(--line);
+  }
+  .terminal-dot{ width:10px; height:10px; border-radius:50%; }
+  .terminal-dot:nth-child(1){ background: var(--rose-soft); }
+  .terminal-dot:nth-child(2){ background: var(--gold); }
+  .terminal-dot:nth-child(3){ background: var(--ivory-dim); }
+  .terminal-title{ margin-left:6px; font-size:.78rem; color:var(--ivory-dim); letter-spacing:.04em; }
+  .terminal-body{ padding: 22px clamp(16px,4vw,26px) 26px; min-height: 170px; }
+  .joke-line{
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .94rem;
+    color: var(--ivory-dim);
+    margin: 0 0 10px;
+    opacity:0; transform: translateY(6px);
+    transition: opacity .45s ease, transform .45s ease;
+  }
+  .joke-line.show{ opacity:1; transform:translateY(0); }
+  .joke-line.final{ color: var(--gold-light); font-weight:600; }
+  .joke-progress{ height:3px; border-radius:3px; background: rgba(255,247,236,.12); margin-bottom:18px; overflow:hidden; }
+  .joke-progress-fill{ height:100%; width:0%; background: linear-gradient(90deg, var(--gold), var(--rose-soft)); transition: width 2.6s linear; }
+  .joke-disclaimer{ margin-top:16px; font-size:.84rem; color: var(--ivory-dim); }
+
+  /* ===================== Outfit pills ===================== */
+  .pill-row{ display:flex; gap:10px; flex-wrap:wrap; }
+  .pill{
+    flex:1 1 auto;
+    min-width:120px;
+    background: var(--glass);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding: 14px 18px;
+    color: var(--ivory);
+    font-weight:600;
+    cursor:pointer;
+    transition: border-color .25s, background .25s, transform .2s var(--ease);
+    text-align:center;
+  }
+  .pill:hover{ transform: translateY(-2px); }
+  .pill.active{
+    border-color: var(--gold-light);
+    background: linear-gradient(140deg, rgba(227,176,75,.22), rgba(242,120,156,.14));
+  }
+
+  .color-section{
+    margin-top:24px;
+    max-height:0; opacity:0; overflow:hidden;
+    transition: max-height .5s var(--ease), opacity .4s ease, margin-top .5s var(--ease);
+  }
+  .color-section.open{ max-height: 480px; opacity:1; }
+  .color-grid{ display:flex; flex-wrap:wrap; gap: 16px 14px; margin-bottom:18px; }
+  .swatch{
+    background:none; border:none; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+    width: 64px;
+  }
+  .swatch-dot{
+    width:42px; height:42px; border-radius:50%;
+    border: 2px solid rgba(255,247,236,.25);
+    transition: transform .2s var(--ease), border-color .2s, box-shadow .2s;
+    position:relative;
+  }
+  .swatch.active .swatch-dot{
+    border-color: var(--gold-light);
+    transform: scale(1.1);
+    box-shadow: 0 0 0 3px rgba(227,176,75,.25);
+  }
+  .swatch.active .swatch-dot::after{
+    content:'✓';
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-size:.9rem; font-weight:700;
+    color: #1a1a1a;
+    text-shadow: 0 1px 0 rgba(255,255,255,.4);
+  }
+  .swatch-label{ font-size:.72rem; color: var(--ivory-dim); }
+
+  .comment-block{ margin-top: 30px; }
+
+  /* ===================== Summary ===================== */
+  .summary-list{ margin:0; padding:0; }
+  .summary-row{
+    display:flex; justify-content:space-between; gap:16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .summary-row:last-of-type{ border-bottom:none; }
+  .summary-key{ color: var(--ivory-dim); font-size:.9rem; flex-shrink:0; }
+  .summary-val{ font-weight:600; text-align:right; font-size:.96rem; }
+  .send-hint{
+    text-align:center; font-size:.88rem; color: var(--rose-soft);
+    margin-top:14px; min-height:1.2em;
+  }
+  .send-wrap{ margin-top:26px; }
+
+  /* ===================== Footer ===================== */
+  .site-footer{
+    text-align:center; padding: 50px 0 10px;
+    color: var(--ivory-dim); font-size:.82rem;
+  }
+  .watermark{
+    margin-top:18px;
+    font-family: var(--font-script);
+    font-size:1.3rem;
+    color: rgba(255,247,236,.5);
+    letter-spacing:.02em;
+  }
+
+  /* ===================== Shake (validation) ===================== */
+  @keyframes shake{
+    0%,100%{ transform:translateX(0); }
+    20%{ transform:translateX(-6px); }
+    40%{ transform:translateX(6px); }
+    60%{ transform:translateX(-4px); }
+    80%{ transform:translateX(4px); }
+  }
+  .shake{ animation: shake .5s ease; }
+
+  /* ===================== Responsive ===================== */
+  @media (max-width: 480px){
+    .plan-grid{ grid-template-columns: 1fr 1fr; }
+    .pill-row{ flex-direction:column; }
+    .swatch{ width: 56px; }
+    .swatch-dot{ width:38px; height:38px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .particle{ animation:none !important; display:none; }
+    .scroll-hint{ animation:none; }
+    *{ scroll-behavior:auto !important; }
+  }
+
+  html{ scroll-behavior:smooth; }
+</style>
+</head>
+<body>
+
+<div class="ambient-field" id="ambientField" aria-hidden="true"></div>
+
+<main>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="hero">
+    <div class="envelope-intro" id="envelopeIntro">
+      <div class="env-base"></div>
+      <div class="env-flap"></div>
+      <div class="env-seal">
+        <svg viewBox="0 0 32 29" fill="currentColor"><path d="M23.6 1.4c-3 0-5.7 1.6-7.6 4.1C14.1 3 11.4 1.4 8.4 1.4 3.8 1.4 0 5.1 0 9.8c0 6.7 7.4 12.1 16 18.6 8.6-6.5 16-11.9 16-18.6 0-4.7-3.8-8.4-8.4-8.4z"/></svg>
+      </div>
+    </div>
+
+    <div class="hero-letter" id="heroLetter">
+      <p class="hero-script">para ti</p>
+      <h1>Hola, tengo una invitación especial para ti…</h1>
+      <p>El 01 de junio quiero pasar un momento bonito contigo.</p>
+      <p class="hero-question">¿Aceptas elegir nuestro plan?</p>
+      <button class="btn btn-primary" id="startBtn">
+        Sí, quiero elegir <span class="scroll-hint" aria-hidden="true">↓</span>
+      </button>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true">
+    <span class="divider-line"></span>
+    <span class="divider-seal"><svg viewBox="0 0 32 29" fill="currentColor"><path d="M23.6 1.4c-3 0-5.7 1.6-7.6 4.1C14.1 3 11.4 1.4 8.4 1.4 3.8 1.4 0 5.1 0 9.8c0 6.7 7.4 12.1 16 18.6 8.6-6.5 16-11.9 16-18.6 0-4.7-3.8-8.4-8.4-8.4z"/></svg></span>
+    <span class="divider-line right"></span>
+  </div>
+
+  <!-- ===================== PLAN ===================== -->
+  <section id="planSection">
+    <p class="eyebrow">El plan</p>
+    <h2>¿Qué te gustaría hacer ese día?</h2>
+    <p class="section-sub">Elige la opción que más te guste, o busca tu propia idea.</p>
+
+    <div class="plan-grid" id="planGrid">
+      <button class="plan-card" data-plan="comer" type="button">
+        <span class="pc-emoji">🍽️</span>
+        <span class="pc-title">Ir a comer</span>
+        <span class="pc-desc">Una buena mesa y buena compañía</span>
+      </button>
+      <button class="plan-card" data-plan="parque" type="button">
+        <span class="pc-emoji">🍦</span>
+        <span class="pc-title">Parque + helado</span>
+        <span class="pc-desc">Una tarde fresca y dulce</span>
+      </button>
+      <button class="plan-card" data-plan="casa" type="button">
+        <span class="pc-emoji">🏡</span>
+        <span class="pc-title">Visita a tu casa</span>
+        <span class="pc-desc">Algo tranquilo, solo nosotros</span>
+      </button>
+      <button class="plan-card" data-plan="piscina" type="button">
+        <span class="pc-emoji">🌊</span>
+        <span class="pc-title">Ir a piscinas</span>
+        <span class="pc-desc">Sol, agua y risas</span>
+      </button>
+      <button class="plan-card plan-manual" data-plan="manual" type="button">
+        <span class="pc-emoji">✍️</span>
+        <span class="pc-title">Elegir manualmente otra opción</span>
+        <span class="pc-desc">Tú decides exactamente qué</span>
+      </button>
+    </div>
+
+    <!-- panel: search with autocomplete (plans 1-4) -->
+    <div class="plan-panel" id="searchPanel">
+      <div class="search-wrap">
+        <label class="field-label" id="searchLabel" for="searchInput">Busca el lugar o la idea perfecta</label>
+        <input class="search-input" id="searchInput" type="text" autocomplete="off" placeholder="Escribe un lugar, comida o idea…">
+        <div class="autocomplete-dropdown" id="searchDropdown"></div>
+      </div>
+    </div>
+
+    <!-- panel: fully manual idea (plan 5) -->
+    <div class="plan-panel" id="manualPanel">
+      <label class="field-label" for="manualInput">Escribe exactamente qué te gustaría hacer</label>
+      <textarea class="manual-input" id="manualInput" placeholder="Por ejemplo: ver el atardecer desde…"></textarea>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true">
+    <span class="divider-line"></span>
+    <span class="divider-seal"><svg viewBox="0 0 32 29" fill="currentColor"><path d="M23.6 1.4c-3 0-5.7 1.6-7.6 4.1C14.1 3 11.4 1.4 8.4 1.4 3.8 1.4 0 5.1 0 9.8c0 6.7 7.4 12.1 16 18.6 8.6-6.5 16-11.9 16-18.6 0-4.7-3.8-8.4-8.4-8.4z"/></svg></span>
+    <span class="divider-line right"></span>
+  </div>
+
+  <!-- ===================== JOKE ===================== -->
+  <section id="jokeSection">
+    <p class="eyebrow">una pequeña broma</p>
+    <h2>Espera… creo que entré a tu corazón sin permiso 😏</h2>
+    <p class="section-sub">Es solo un juego — no se accede a nada real ni se pide ningún dato.</p>
+
+    <div class="terminal-card">
+      <div class="terminal-bar">
+        <span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span>
+        <span class="terminal-title">corazon.exe</span>
+      </div>
+      <div class="terminal-body">
+        <div class="joke-progress"><div class="joke-progress-fill" id="jokeProgress"></div></div>
+        <div id="jokeOutput"></div>
+        <button class="btn btn-ghost" id="jokeBtn" type="button">Iniciar "hackeo" 💻</button>
+        <p class="joke-disclaimer">Tranquila, esto es 100% broma — no se accede a nada real ni se piden datos privados 💕</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true">
+    <span class="divider-line"></span>
+    <span class="divider-seal"><svg viewBox="0 0 32 29" fill="currentColor"><path d="M23.6 1.4c-3 0-5.7 1.6-7.6 4.1C14.1 3 11.4 1.4 8.4 1.4 3.8 1.4 0 5.1 0 9.8c0 6.7 7.4 12.1 16 18.6 8.6-6.5 16-11.9 16-18.6 0-4.7-3.8-8.4-8.4-8.4z"/></svg></span>
+    <span class="divider-line right"></span>
+  </div>
+
+  <!-- ===================== OUTFIT ===================== -->
+  <section id="outfitSection">
+    <p class="eyebrow">detalles</p>
+    <h2>¿Ya tienes algún outfit pensado?</h2>
+    <p class="section-sub">Así sé un poquito más de cómo imaginar ese día.</p>
+
+    <div class="pill-row" id="outfitPills">
+      <button class="pill" data-outfit="si" type="button">Sí</button>
+      <button class="pill" data-outfit="no" type="button">No</button>
+      <button class="pill" data-outfit="todavia" type="button">Todavía no sé</button>
+    </div>
+
+    <div class="color-section" id="colorSection">
+      <p class="field-label" style="margin-top:24px;">Elige el color</p>
+      <div class="color-grid" id="colorGrid"></div>
+      <label class="field-label" for="colorCustomInput">¿No está tu color? Escríbelo aquí</label>
+      <input class="color-custom-input" id="colorCustomInput" type="text" placeholder="Por ejemplo: vino tinto, lavanda…">
+    </div>
+
+    <div class="comment-block">
+      <label class="field-label" for="commentInput">¿Quieres dejar algún comentario o detalle especial? (opcional)</label>
+      <textarea class="comment-input" id="commentInput" placeholder="Escribe aquí…"></textarea>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true">
+    <span class="divider-line"></span>
+    <span class="divider-seal"><svg viewBox="0 0 32 29" fill="currentColor"><path d="M23.6 1.4c-3 0-5.7 1.6-7.6 4.1C14.1 3 11.4 1.4 8.4 1.4 3.8 1.4 0 5.1 0 9.8c0 6.7 7.4 12.1 16 18.6 8.6-6.5 16-11.9 16-18.6 0-4.7-3.8-8.4-8.4-8.4z"/></svg></span>
+    <span class="divider-line right"></span>
+  </div>
+
+  <!-- ===================== SUMMARY ===================== -->
+  <section id="summarySection">
+    <p class="eyebrow">tu respuesta</p>
+    <h2>Esto es lo que elegiste</h2>
+    <p class="section-sub">Revisa que todo esté tal como lo quieres antes de enviarlo.</p>
+
+    <div class="glass-card">
+      <div class="summary-list" id="summaryList">
+        <div class="summary-row"><span class="summary-key">Plan elegido</span><span class="summary-val" id="sumPlan">Aún no elegido</span></div>
+        <div class="summary-row"><span class="summary-key">Lugar o idea</span><span class="summary-val" id="sumPlace">—</span></div>
+        <div class="summary-row"><span class="summary-key">Outfit</span><span class="summary-val" id="sumOutfit">Aún no responde</span></div>
+        <div class="summary-row"><span class="summary-key">Color</span><span class="summary-val" id="sumColor">No aplica</span></div>
+        <div class="summary-row"><span class="summary-key">Comentario</span><span class="summary-val" id="sumComment">Sin comentarios</span></div>
+      </div>
+
+      <div class="send-wrap">
+        <button class="btn btn-primary btn-cta btn-block" id="sendBtn" type="button">
+          Enviar mi respuesta por WhatsApp
+        </button>
+        <p class="send-hint" id="sendHint"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>Hecho con cariño para el 01 de junio 🤍</p>
+    <p class="watermark">Facy_17</p>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ===================== State ===================== */
+  var state = {
+    plan: null,
+    place: '',
+    manualIdea: '',
+    outfit: null,
+    color: null,
+    customColor: '',
+    comment: ''
+  };
+
+  var PLAN_META = {
+    comer:   { label: 'Ir a comer' },
+    parque:  { label: 'Salida al parque con helado' },
+    casa:    { label: 'Visita a su casa' },
+    piscina: { label: 'Ir a piscinas' },
+    manual:  { label: 'Otra opción elegida por ella' }
+  };
+
+  var SUGGESTIONS = {
+    comer: ['Pizza','Sushi','Pupusas','Comida italiana','Hamburguesas','Restaurante romántico','Comida mexicana','Mariscos','Pollo asado','Postres y café','Comida rápida','Parrillada'],
+    parque: ['Parque central','Heladería cercana','Helado de fresa','Helado de chocolate','Paseo en bici por el parque','Parque con juegos','Mirador con vista','Paseo junto al mar','Helados artesanales','Yogurt helado'],
+    casa: ['Ver una película','Cocinar juntos','Noche de juegos de mesa','Ver el atardecer desde la terraza','Hacer postres juntos','Tarde de música y charla','Maratón de series'],
+    piscina: ['Piscina con toboganes','Piscina al aire libre','Balneario natural','Piscina con jacuzzi','Piscina nocturna','Aguas termales','Club con piscina']
+  };
+
+  var SEARCH_PLACEHOLDERS = {
+    comer: 'Escribe un restaurante, comida o idea…',
+    parque: 'Escribe un parque, heladería o idea…',
+    casa: 'Escribe qué les gustaría hacer en casa…',
+    piscina: 'Escribe una piscina, balneario o idea…'
+  };
+
+  var COLORS = [
+    { name:'Rojo', hex:'#d62839' },
+    { name:'Rosado', hex:'#ff8fab' },
+    { name:'Blanco', hex:'#ffffff' },
+    { name:'Negro', hex:'#1a1a1a' },
+    { name:'Azul', hex:'#2f5d9c' },
+    { name:'Celeste', hex:'#8ecae6' },
+    { name:'Verde', hex:'#6b9b6f' },
+    { name:'Amarillo', hex:'#f4c95d' },
+    { name:'Morado', hex:'#8a5fbf' },
+    { name:'Beige', hex:'#e8d5b7' },
+    { name:'Dorado', hex:'#d4af37' }
+  ];
+
+  function rand(min,max){ return Math.random()*(max-min)+min; }
+
+  /* ===================== Ambient particles ===================== */
+  function createParticles(count){
+    if(prefersReduced) return;
+    var field = document.getElementById('ambientField');
+    var heartSvg = '<svg viewBox="0 0 32 29" width="100%" height="100%" fill="currentColor"><path d="M23.6 1.4c-3 0-5.7 1.6-7.6 4.1C14.1 3 11.4 1.4 8.4 1.4 3.8 1.4 0 5.1 0 9.8c0 6.7 7.4 12.1 16 18.6 8.6-6.5 16-11.9 16-18.6 0-4.7-3.8-8.4-8.4-8.4z"/></svg>';
+    for(var i=0;i<count;i++){
+      var isHeart = i % 3 === 0;
+      var el = document.createElement('span');
+      el.className = 'particle ' + (isHeart ? 'particle--heart' : 'particle--light');
+      var size = isHeart ? rand(11,18) : rand(16,36);
+      el.style.left = rand(2,96) + '%';
+      el.style.setProperty('--size', size + 'px');
+      el.style.setProperty('--dur', rand(16,30) + 's');
+      el.style.setProperty('--delay', (-rand(0,28)) + 's');
+      el.style.setProperty('--drift', rand(-42,42) + 'px');
+      el.style.setProperty('--op', (isHeart ? rand(.22,.42) : rand(.14,.32)));
+      if(isHeart){ el.innerHTML = heartSvg; }
+      field.appendChild(el);
+    }
+  }
+  createParticles(16);
+
+  /* ===================== Envelope intro ===================== */
+  var envelopeIntro = document.getElementById('envelopeIntro');
+  var heroLetter = document.getElementById('heroLetter');
+
+  function playIntro(){
+    if(prefersReduced){
+      envelopeIntro.classList.add('hide');
+      heroLetter.classList.add('show');
+      return;
+    }
+    setTimeout(function(){ envelopeIntro.classList.add('open'); }, 700);
+    setTimeout(function(){
+      envelopeIntro.classList.add('hide');
+      heroLetter.classList.add('show');
+    }, 1750);
+  }
+  playIntro();
+
+  document.getElementById('startBtn').addEventListener('click', function(){
+    document.getElementById('planSection').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+
+  /* ===================== Plan selection ===================== */
+  var planCards = Array.prototype.slice.call(document.querySelectorAll('.plan-card'));
+  var searchPanel = document.getElementById('searchPanel');
+  var manualPanel = document.getElementById('manualPanel');
+  var searchInput = document.getElementById('searchInput');
+  var searchLabel = document.getElementById('searchLabel');
+  var searchDropdown = document.getElementById('searchDropdown');
+  var manualInput = document.getElementById('manualInput');
+
+  function selectPlan(planKey){
+    state.plan = planKey;
+    state.place = '';
+    state.manualIdea = '';
+    searchInput.value = '';
+    manualInput.value = '';
+    searchDropdown.classList.remove('show');
+
+    planCards.forEach(function(c){ c.classList.toggle('active', c.getAttribute('data-plan') === planKey); });
+
+    if(planKey === 'manual'){
+      searchPanel.classList.remove('open');
+      manualPanel.classList.add('open');
+    } else {
+      manualPanel.classList.remove('open');
+      searchPanel.classList.add('open');
+      searchInput.placeholder = SEARCH_PLACEHOLDERS[planKey] || 'Escribe una idea…';
+      var niceLabel = {
+        comer: 'restaurante, comida',
+        parque: 'parque o heladería',
+        casa: 'idea para su casa',
+        piscina: 'piscina o balneario'
+      }[planKey] || 'lugar';
+      searchLabel.textContent = 'Busca el ' + niceLabel + ' o escribe tu propia idea';
+    }
+    renderSummary();
+  }
+
+  planCards.forEach(function(card){
+    card.addEventListener('click', function(){
+      selectPlan(card.getAttribute('data-plan'));
+    });
+  });
+
+  manualInput.addEventListener('input', function(){
+    state.manualIdea = manualInput.value;
+    renderSummary();
+  });
+
+  /* ===================== Autocomplete ===================== */
+  function renderDropdown(list){
+    if(!list.length){ searchDropdown.classList.remove('show'); searchDropdown.innerHTML=''; return; }
+    searchDropdown.innerHTML = list.map(function(item){
+      return '<button type="button">' + item + '</button>';
+    }).join('');
+    searchDropdown.classList.add('show');
+  }
+
+  function filterSuggestions(){
+    if(!state.plan || state.plan === 'manual') return;
+    var list = SUGGESTIONS[state.plan] || [];
+    var query = searchInput.value.trim().toLowerCase();
+    var filtered = query
+      ? list.filter(function(s){ return s.toLowerCase().indexOf(query) !== -1; })
+      : list;
+    renderDropdown(filtered.slice(0,6));
+  }
+
+  searchInput.addEventListener('focus', filterSuggestions);
+  searchInput.addEventListener('input', function(){
+    state.place = searchInput.value;
+    filterSuggestions();
+    renderSummary();
+  });
+
+  searchDropdown.addEventListener('click', function(e){
+    var btn = e.target.closest('button');
+    if(!btn) return;
+    searchInput.value = btn.textContent;
+    state.place = btn.textContent;
+    searchDropdown.classList.remove('show');
+    renderSummary();
+  });
+
+  document.addEventListener('click', function(e){
+    if(!searchPanel.contains(e.target)){
+      searchDropdown.classList.remove('show');
+    }
+  });
+
+  /* ===================== Joke sequence ===================== */
+  var jokeLines = ['Analizando gustos…','Detectando sonrisa…','Accediendo al corazón…','Resultado: invitación aceptada casi obligatoria ❤️'];
+  var jokeBtn = document.getElementById('jokeBtn');
+  var jokeOutput = document.getElementById('jokeOutput');
+  var jokeProgress = document.getElementById('jokeProgress');
+  var jokeRunning = false;
+
+  function wait(ms){ return new Promise(function(res){ setTimeout(res, ms); }); }
+
+  function runJoke(){
+    if(jokeRunning) return;
+    jokeRunning = true;
+    jokeBtn.disabled = true;
+    jokeOutput.innerHTML = '';
+    jokeProgress.style.width = '0%';
+    void jokeProgress.offsetWidth;
+    jokeProgress.style.width = '100%';
+
+    var stepDelay = prefersReduced ? 120 : 620;
+
+    (async function(){
+      for(var i=0;i<jokeLines.length;i++){
+        var p = document.createElement('p');
+        p.className = 'joke-line' + (i === jokeLines.length-1 ? ' final' : '');
+        p.textContent = jokeLines[i];
+        jokeOutput.appendChild(p);
+        await wait(20);
+        p.classList.add('show');
+        await wait(stepDelay);
+      }
+      jokeBtn.disabled = false;
+      jokeBtn.textContent = 'Reiniciar broma 🔁';
+      jokeRunning = false;
+    })();
+  }
+  jokeBtn.addEventListener('click', runJoke);
+
+  /* ===================== Outfit + color ===================== */
+  var outfitPills = Array.prototype.slice.call(document.querySelectorAll('#outfitPills .pill'));
+  var colorSection = document.getElementById('colorSection');
+  var colorGrid = document.getElementById('colorGrid');
+  var colorCustomInput = document.getElementById('colorCustomInput');
+
+  COLORS.forEach(function(c){
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'swatch';
+    btn.setAttribute('data-color', c.name);
+    btn.innerHTML = '<span class="swatch-dot" style="background:' + c.hex + '"></span><span class="swatch-label">' + c.name + '</span>';
+    btn.addEventListener('click', function(){
+      state.color = { name: c.name, hex: c.hex };
+      state.customColor = '';
+      colorCustomInput.value = '';
+      Array.prototype.slice.call(colorGrid.querySelectorAll('.swatch')).forEach(function(s){ s.classList.remove('active'); });
+      btn.classList.add('active');
+      renderSummary();
+    });
+    colorGrid.appendChild(btn);
+  });
+
+  colorCustomInput.addEventListener('input', function(){
+    state.customColor = colorCustomInput.value;
+    if(colorCustomInput.value.trim()){
+      state.color = null;
+      Array.prototype.slice.call(colorGrid.querySelectorAll('.swatch')).forEach(function(s){ s.classList.remove('active'); });
+    }
+    renderSummary();
+  });
+
+  outfitPills.forEach(function(pill){
+    pill.addEventListener('click', function(){
+      state.outfit = pill.getAttribute('data-outfit');
+      outfitPills.forEach(function(p){ p.classList.toggle('active', p === pill); });
+      if(state.outfit === 'si'){
+        colorSection.classList.add('open');
+      } else {
+        colorSection.classList.remove('open');
+        state.color = null;
+        state.customColor = '';
+        colorCustomInput.value = '';
+        Array.prototype.slice.call(colorGrid.querySelectorAll('.swatch')).forEach(function(s){ s.classList.remove('active'); });
+      }
+      renderSummary();
+    });
+  });
+
+  /* ===================== Comment ===================== */
+  var commentInput = document.getElementById('commentInput');
+  commentInput.addEventListener('input', function(){
+    state.comment = commentInput.value;
+    renderSummary();
+  });
+
+  /* ===================== Summary + WhatsApp ===================== */
+  var sumPlan = document.getElementById('sumPlan');
+  var sumPlace = document.getElementById('sumPlace');
+  var sumOutfit = document.getElementById('sumOutfit');
+  var sumColor = document.getElementById('sumColor');
+  var sumComment = document.getElementById('sumComment');
+  var sendHint = document.getElementById('sendHint');
+
+  function getPlanText(){
+    return state.plan ? PLAN_META[state.plan].label : 'Aún no elegido';
+  }
+  function getPlaceText(){
+    if(!state.plan) return '—';
+    if(state.plan === 'manual'){
+      return state.manualIdea.trim() || 'Una sorpresa que pensará para ese día';
+    }
+    return state.place.trim() || 'Sorpréndeme con el lugar 😉';
+  }
+  function getOutfitText(){
+    if(state.outfit === 'si') return 'Sí';
+    if(state.outfit === 'no') return 'No';
+    if(state.outfit === 'todavia') return 'Todavía no sé';
+    return 'Aún no responde';
+  }
+  function getColorText(){
+    if(state.outfit !== 'si') return 'No aplica';
+    if(state.customColor.trim()) return state.customColor.trim();
+    if(state.color) return state.color.name;
+    return 'Aún no elige color';
+  }
+  function getCommentText(){
+    return state.comment.trim() || 'Sin comentarios adicionales';
+  }
+
+  function renderSummary(){
+    sumPlan.textContent = getPlanText();
+    sumPlace.textContent = getPlaceText();
+    sumOutfit.textContent = getOutfitText();
+    sumColor.textContent = getColorText();
+    sumComment.textContent = getCommentText();
+  }
+  renderSummary();
+
+  function buildWhatsAppMessage(){
+    return [
+      'Hola Facy 💌, esta es mi respuesta para el 01 de junio:',
+      '',
+      'Plan elegido: ' + getPlanText(),
+      'Lugar o idea: ' + getPlaceText(),
+      'Outfit: ' + getOutfitText(),
+      'Color: ' + getColorText(),
+      'Comentario: ' + getCommentText(),
+      '',
+      '❤️'
+    ].join('\n');
+  }
+
+  var planSection = document.getElementById('planSection');
+  document.getElementById('sendBtn').addEventListener('click', function(){
+    if(!state.plan){
+      sendHint.textContent = 'Elige un plan antes de enviar tu respuesta 💌';
+      planSection.scrollIntoView({ behavior:'smooth', block:'center' });
+      planSection.classList.add('shake');
+      setTimeout(function(){ planSection.classList.remove('shake'); }, 500);
+      return;
+    }
+    sendHint.textContent = '';
+    var phone = '50661182233';
+    var url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(buildWhatsAppMessage());
+    window.open(url, '_blank');
+  });
+
+})();
+</script>
+</body>
+</html>
